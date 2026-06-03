@@ -1,0 +1,11 @@
+Flask
+gunicorn
+joblib
+scikit-learn==1.6.1
+nltk
+torch
+transformers
+safetensors
+numpy
+matplotlib
+seaborn

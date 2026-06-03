@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Generated Text Detection System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-grid">
+            <div>
+                <p class="eyebrow">Comparative Analysis of Classical NLP and Transformers for AI-Generated Text Detection</p>
+                <h1>AI-Generated Text Detection System</h1>
+                <p class="header-copy">Analyze submitted text using a trained classical NLP model and a trained Transformer model.</p>
+            </div>
+            <div class="status-panel">
+                <h2>Model Availability</h2>
+                <p>Classical model: {{ artifact_status.classical_model }}{% if not artifact_status.classical_available %} unavailable{% endif %}</p>
+                <p>Transformer model: {{ artifact_status.transformer_model }}{% if not artifact_status.transformer_available %} unavailable{% endif %}</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="container page-grid">
+        <section class="panel analysis-panel">
+            <div class="section-heading">
+                <h2>Text Analysis</h2>
+                <p>Paste an article, essay, or text sample for classification.</p>
+            </div>
+            <label for="inputText">Input text</label>
+            <textarea id="inputText" rows="12" placeholder="Enter text for analysis."></textarea>
+            <div class="button-row">
+                <button id="analyzeButton" class="primary-button">Analyze Text</button>
+                <button id="clearButton" class="secondary-button" type="button">Clear Text</button>
+            </div>
+            <p id="message" class="message" aria-live="polite"></p>
+        </section>
+
+        <section class="panel final-panel" id="finalPanel">
+            <div class="section-heading">
+                <h2>Final Decision</h2>
+                <p>Decision appears after analysis.</p>
+            </div>
+            <div class="decision-card">
+                <p class="muted-label">Prediction</p>
+                <h3 id="finalLabel">Not analyzed</h3>
+                <p id="finalMessage">Enter text and run analysis.</p>
+            </div>
+            <div class="stats-grid">
+                <div>
+                    <span id="statCharacters">0</span>
+                    <p>Characters</p>
+                </div>
+                <div>
+                    <span id="statWords">0</span>
+                    <p>Words</p>
+                </div>
+                <div>
+                    <span id="statSentences">0</span>
+                    <p>Sentences</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="results-grid">
+            <article class="panel result-card">
+                <h2>Classical NLP Result</h2>
+                <p class="muted-label" id="classicalModel">Model not loaded</p>
+                <h3 id="classicalPrediction">Not analyzed</h3>
+                <p id="classicalConfidenceText">Confidence: Not available</p>
+                <div class="confidence-track">
+                    <div class="confidence-fill" id="classicalConfidenceBar"></div>
+                </div>
+            </article>
+
+            <article class="panel result-card">
+                <h2>Transformer Result</h2>
+                <p class="muted-label" id="transformerModel">Model not loaded</p>
+                <h3 id="transformerPrediction">Not analyzed</h3>
+                <p id="transformerConfidenceText">Confidence: Not available</p>
+                <div class="confidence-track">
+                    <div class="confidence-fill" id="transformerConfidenceBar"></div>
+                </div>
+            </article>
+        </section>
+
+        <section class="panel">
+            <div class="section-heading">
+                <h2>Dataset Summary</h2>
+                <p>Training data and task information from the final notebook.</p>
+            </div>
+            <div class="summary-grid">
+                <div><strong>Dataset</strong><span>{{ dataset.dataset }}</span></div>
+                <div><strong>Task</strong><span>{{ dataset.task }}</span></div>
+                <div><strong>Original shape</strong><span>{{ dataset.original_shape }}</span></div>
+                <div><strong>Cleaned shape</strong><span>{{ dataset.cleaned_shape }}</span></div>
+                <div><strong>Training samples</strong><span>{{ dataset.training_samples }}</span></div>
+                <div><strong>Testing samples</strong><span>{{ dataset.testing_samples }}</span></div>
+                <div><strong>TF-IDF features</strong><span>{{ dataset.tfidf_features }}</span></div>
+                <div><strong>Classes</strong><span>0 = Human-Written, 1 = AI-Generated</span></div>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="section-heading">
+                <h2>Model Performance</h2>
+                <p>Metrics from the completed training notebook.</p>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Model</th>
+                            <th>Accuracy</th>
+                            <th>Precision</th>
+                            <th>Recall</th>
+                            <th>F1-score</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in results %}
+                        <tr>
+                            <td>{{ row.model }}</td>
+                            <td>{{ "%.4f"|format(row.accuracy) }}</td>
+                            <td>{{ "%.4f"|format(row.precision) }}</td>
+                            <td>{{ "%.4f"|format(row.recall) }}</td>
+                            <td>{{ "%.4f"|format(row.f1) }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="section-heading">
+                <h2>Performance Charts</h2>
+                <p>Visual summaries generated from final project metrics.</p>
+            </div>
+            <div class="chart-grid">
+                {% for chart in charts %}
+                <figure class="chart-card">
+                    <img src="{{ url_for('static', filename='images/' ~ chart.file) }}" alt="{{ chart.title }}">
+                    <figcaption>{{ chart.title }}</figcaption>
+                </figure>
+                {% endfor %}
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>Comparative Analysis of Classical NLP and Transformers for AI-Generated Text Detection</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
